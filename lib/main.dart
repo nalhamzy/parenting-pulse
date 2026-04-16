@@ -3,8 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:parenting_pulse/app.dart';
+import 'package:parenting_pulse/core/services/iap_service.dart';
 import 'package:parenting_pulse/core/services/storage_service.dart';
 import 'package:parenting_pulse/providers/children_provider.dart';
+import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/providers/milestones_provider.dart';
 import 'package:parenting_pulse/providers/storage_provider.dart';
 
@@ -23,11 +25,16 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final storage = StorageService(prefs);
 
+  final iap = IapService();
+  // fire-and-forget — never block app launch on store handshakes
+  iap.initialize().catchError((_) {});
+
   final container = ProviderContainer(overrides: [
     storageServiceProvider.overrideWithValue(storage),
+    iapServiceProvider.overrideWithValue(iap),
   ]);
 
-  // Ensure milestone catalog is seeded for any existing children.
+  // Seed milestone catalog for any children carried over from earlier runs.
   final children = container.read(childrenProvider).all;
   final milestones = container.read(milestonesProvider.notifier);
   for (final c in children) {

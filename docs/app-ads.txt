@@ -1,0 +1,3 @@
+# Parenting Pulse is an AD-FREE app. This file exists only so AdMob
+# crawlers don't 404 if they reach it; Parenting Pulse has no ad seller
+# declarations because it serves no ads on any tier.

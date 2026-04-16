@@ -7,9 +7,11 @@ import 'package:parenting_pulse/core/models/log_entry.dart';
 import 'package:parenting_pulse/core/utils/responsive.dart';
 import 'package:parenting_pulse/providers/children_provider.dart';
 import 'package:parenting_pulse/providers/entries_provider.dart';
+import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/providers/navigation_provider.dart';
 import 'package:parenting_pulse/providers/storage_provider.dart';
 import 'package:parenting_pulse/screens/child_manage_sheet.dart';
+import 'package:parenting_pulse/screens/paywall_screen.dart';
 import 'package:parenting_pulse/screens/quick_log_sheet.dart';
 import 'package:parenting_pulse/widgets/common/child_avatar.dart';
 import 'package:parenting_pulse/widgets/common/soft_card.dart';
@@ -34,10 +36,12 @@ class DashboardScreen extends ConsumerWidget {
           children: [
             _Header(activeChildLabel: active?.name ?? 'Welcome'),
             SizedBox(height: context.s(16)),
-            _ChildStrip(onAddPressed: () => _openAddChild(context)),
+            _ChildStrip(
+              onAddPressed: () => _openAddChild(context, ref),
+            ),
             SizedBox(height: context.s(20)),
             if (active == null)
-              _EmptyHero(onPrimary: () => _openAddChild(context))
+              _EmptyHero(onPrimary: () => _openAddChild(context, ref))
             else ...[
               _TodaySnapshot(childId: active.id),
               SizedBox(height: context.s(16)),
@@ -55,7 +59,16 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  void _openAddChild(BuildContext context) {
+  void _openAddChild(BuildContext context, WidgetRef ref) {
+    final isPremium = ref.read(isPremiumProvider);
+    final existing = ref.read(childrenProvider).all.length;
+    // Blueprint-aligned free cap: 1 child. Premium unlocks unlimited.
+    if (!isPremium && existing >= 1) {
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => const PaywallScreen(),
+      ));
+      return;
+    }
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,

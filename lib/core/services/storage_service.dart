@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:parenting_pulse/core/models/child_profile.dart';
 import 'package:parenting_pulse/core/models/log_entry.dart';
 import 'package:parenting_pulse/core/models/milestone.dart';
+import 'package:parenting_pulse/core/models/premium_state.dart';
 
 /// Simple key-value JSON storage over SharedPreferences.
 /// Keeps everything local-first — a warm, private parenting journal.
@@ -14,6 +15,7 @@ class StorageService {
   static const _kActiveChild = 'pp_active_child';
   static const _kDailyTipSeed = 'pp_tip_seed_date';
   static const _kDailyTipIndex = 'pp_tip_index';
+  static const _kPremium = 'pp_premium';
 
   final SharedPreferences _prefs;
   StorageService(this._prefs);
@@ -95,4 +97,18 @@ class StorageService {
     await _prefs.setString(_kDailyTipSeed, seedDate);
     await _prefs.setInt(_kDailyTipIndex, idx);
   }
+
+  // premium
+  PremiumState loadPremium() {
+    final raw = _prefs.getString(_kPremium);
+    if (raw == null) return const PremiumState();
+    try {
+      return PremiumState.decode(raw);
+    } catch (_) {
+      return const PremiumState();
+    }
+  }
+
+  Future<void> savePremium(PremiumState p) =>
+      _prefs.setString(_kPremium, p.encode());
 }

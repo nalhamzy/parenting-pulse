@@ -1,0 +1,8 @@
+title: Parenting Pulse
+description: Calm, ad-free parenting companion. Moods, milestones, and a daily tip.
+url: "https://nalhamzy.github.io"
+baseurl: "/parenting-pulse"
+theme: null
+plugins: []
+include:
+  - .nojekyll

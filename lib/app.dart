@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:parenting_pulse/core/constants/theme.dart';
+import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/providers/navigation_provider.dart';
 import 'package:parenting_pulse/screens/dashboard_screen.dart';
 import 'package:parenting_pulse/screens/log_screen.dart';
@@ -8,8 +9,24 @@ import 'package:parenting_pulse/screens/milestones_screen.dart';
 import 'package:parenting_pulse/screens/settings_screen.dart';
 import 'package:parenting_pulse/screens/tips_screen.dart';
 
-class ParentingPulseApp extends StatelessWidget {
+class ParentingPulseApp extends ConsumerStatefulWidget {
   const ParentingPulseApp({super.key});
+
+  @override
+  ConsumerState<ParentingPulseApp> createState() => _ParentingPulseAppState();
+}
+
+class _ParentingPulseAppState extends ConsumerState<ParentingPulseApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final iap = ref.read(iapServiceProvider);
+      iap.onPurchaseSuccess = (productId) {
+        ref.read(premiumProvider.notifier).activate(productId);
+      };
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
