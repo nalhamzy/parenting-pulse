@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:parenting_pulse/core/constants/theme.dart';
+import 'package:parenting_pulse/providers/ad_provider.dart';
 import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/providers/navigation_provider.dart';
 import 'package:parenting_pulse/screens/dashboard_screen.dart';
@@ -67,7 +68,13 @@ class _AppShell extends ConsumerWidget {
           child: _screenFor(tab),
         ),
       ),
-      bottomNavigationBar: const _BottomNav(),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: const [
+          _BannerAdSlot(),
+          _BottomNav(),
+        ],
+      ),
     );
   }
 
@@ -84,6 +91,21 @@ class _AppShell extends ConsumerWidget {
       case AppTab.settings:
         return const SettingsScreen();
     }
+  }
+}
+
+/// Banner ad above the bottom nav. Hidden for premium users, hidden when no
+/// ad is loaded. Re-checks every build via Riverpod watch.
+class _BannerAdSlot extends ConsumerWidget {
+  const _BannerAdSlot();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isPremium = ref.watch(isPremiumProvider);
+    if (isPremium) return const SizedBox.shrink();
+    final ad = ref.watch(adServiceProvider).buildBanner();
+    if (ad == null) return const SizedBox.shrink();
+    return Center(child: ad);
   }
 }
 

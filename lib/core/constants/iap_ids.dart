@@ -2,11 +2,13 @@
 /// plus a Lifetime tier for users who prefer a one-and-done payment.
 /// All product IDs must match App Store Connect + Google Play Console exactly.
 class IapProductIds {
+  // Namespaced because Apple team-scopes product IDs — Color Chaos / Drift
+  // already claim generic names like premium_monthly in the same team.
   // Auto-renewing subscriptions
-  static const premiumMonthly = 'pp_premium_monthly';       // $3.99/mo
-  static const premiumYearly = 'pp_premium_yearly';         // $29.99/yr
+  static const premiumMonthly = 'parentingpulse_premium_monthly';   // $3.99/mo
+  static const premiumYearly = 'parentingpulse_premium_yearly';     // $29.99/yr
   // Non-consumable (one-time)
-  static const premiumLifetime = 'pp_premium_lifetime';     // $49.99 lifetime
+  static const premiumLifetime = 'parentingpulse_premium_lifetime'; // $49.99 lifetime
 
   static const subscriptionIds = <String>{
     premiumMonthly,

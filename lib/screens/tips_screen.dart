@@ -1,8 +1,11 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:parenting_pulse/core/constants/theme.dart';
 import 'package:parenting_pulse/core/data/tips_data.dart';
 import 'package:parenting_pulse/core/utils/responsive.dart';
+import 'package:parenting_pulse/providers/ad_provider.dart';
+import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/widgets/common/soft_card.dart';
 
 class TipsScreen extends ConsumerStatefulWidget {
@@ -14,6 +17,72 @@ class TipsScreen extends ConsumerStatefulWidget {
 
 class _TipsScreenState extends ConsumerState<TipsScreen> {
   String? _filter;
+
+  void _showBonusTip() {
+    final t = kTipsData[math.Random().nextInt(kTipsData.length)];
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) => Container(
+        decoration: const BoxDecoration(
+          color: AppTheme.bg,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40, height: 4,
+                decoration: BoxDecoration(
+                  color: AppTheme.outline,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            const Row(
+              children: [
+                Icon(Icons.auto_awesome_rounded, color: AppTheme.sun, size: 20),
+                SizedBox(width: 8),
+                Text('BONUS TIP',
+                    style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.sun,
+                    )),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(t['title']!,
+                style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 8),
+            Text(t['body']!,
+                style: const TextStyle(
+                  fontSize: 15, height: 1.5, color: AppTheme.ink,
+                )),
+            const SizedBox(height: 22),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () => Navigator.pop(ctx),
+                style: FilledButton.styleFrom(backgroundColor: AppTheme.coral),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 6),
+                  child: Text('Got it',
+                      style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +121,10 @@ class _TipsScreenState extends ConsumerState<TipsScreen> {
               style: TextStyle(color: AppTheme.mute, height: 1.4),
             ),
             const SizedBox(height: 14),
+            if (!ref.watch(isPremiumProvider)) ...[
+              _BonusTipAdCard(onUnlocked: _showBonusTip),
+              const SizedBox(height: 14),
+            ],
             SizedBox(
               height: 40,
               child: ListView(
@@ -146,6 +219,102 @@ class _TipsScreenState extends ConsumerState<TipsScreen> {
     );
   }
 
+}
+
+/// Gold "Watch ad → Bonus tip" card. Only rendered for non-premium users.
+/// Silently shrinks when no rewarded ad is loaded so the UI never shows a
+/// dead button.
+class _BonusTipAdCard extends ConsumerStatefulWidget {
+  final VoidCallback onUnlocked;
+  const _BonusTipAdCard({required this.onUnlocked});
+
+  @override
+  ConsumerState<_BonusTipAdCard> createState() => _BonusTipAdCardState();
+}
+
+class _BonusTipAdCardState extends ConsumerState<_BonusTipAdCard> {
+  bool _busy = false;
+
+  Future<void> _watch() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final ads = ref.read(adServiceProvider);
+    await ads.showRewardedAd(
+      onRewarded: widget.onUnlocked,
+      onUnavailable: () {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Ad not ready. Try again in a moment.'),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      },
+    );
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasAd = ref.watch(adServiceProvider).hasRewardedAd;
+    if (!hasAd) return const SizedBox.shrink();
+    return InkWell(
+      onTap: _busy ? null : _watch,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [AppTheme.sun, AppTheme.sun.withValues(alpha: 0.85)],
+          ),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: AppTheme.sun.withValues(alpha: 0.25),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.play_circle_fill_rounded,
+                color: Colors.white, size: 32),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _busy ? 'LOADING…' : 'UNLOCK A BONUS TIP',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.2,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  const Text(
+                    'Watch a short ad for a surprise coaching tip.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+extension _TipsScreenStateCatColor on _TipsScreenState {
   Color _catColor(String cat) {
     switch (cat) {
       case 'Connection':

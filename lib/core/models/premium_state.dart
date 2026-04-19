@@ -1,10 +1,11 @@
 import 'dart:convert';
 import 'package:equatable/equatable.dart';
+import 'package:parenting_pulse/core/constants/iap_ids.dart';
 
 /// Persisted premium-unlock state. Kept separately from ChildrenState so
 /// purchases survive even if parents wipe their child data.
 class PremiumState extends Equatable {
-  /// Any of: pp_premium_monthly, pp_premium_yearly, pp_premium_lifetime
+  /// Any product ID from IapProductIds (monthly/yearly/lifetime).
   final String? activeProductId;
   final DateTime? activatedAt;
 
@@ -14,10 +15,10 @@ class PremiumState extends Equatable {
   });
 
   bool get isPremium => activeProductId != null;
-  bool get isLifetime => activeProductId == 'pp_premium_lifetime';
+  bool get isLifetime => activeProductId == IapProductIds.premiumLifetime;
   bool get isSubscription =>
-      activeProductId == 'pp_premium_monthly' ||
-      activeProductId == 'pp_premium_yearly';
+      activeProductId == IapProductIds.premiumMonthly ||
+      activeProductId == IapProductIds.premiumYearly;
 
   PremiumState copyWith({String? activeProductId, DateTime? activatedAt}) =>
       PremiumState(

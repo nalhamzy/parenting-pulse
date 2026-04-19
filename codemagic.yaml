@@ -77,7 +77,8 @@ workflows:
         credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
         track: production
         submit_as_draft: true
-        changes_not_sent_for_review: true
+        # DO NOT re-add changes_not_sent_for_review until after the first
+        # reviewed release — Play rejects it for brand-new apps.
       email:
         recipients:
           - nalhamzy@gmail.com
@@ -179,7 +180,8 @@ workflows:
         credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
         track: production
         submit_as_draft: true
-        changes_not_sent_for_review: true
+        # DO NOT re-add changes_not_sent_for_review until after the first
+        # reviewed release — Play rejects it for brand-new apps.
       email:
         recipients:
           - nalhamzy@gmail.com

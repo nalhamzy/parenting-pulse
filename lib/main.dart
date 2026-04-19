@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:parenting_pulse/app.dart';
 import 'package:parenting_pulse/core/services/iap_service.dart';
 import 'package:parenting_pulse/core/services/storage_service.dart';
+import 'package:parenting_pulse/providers/ad_provider.dart';
 import 'package:parenting_pulse/providers/children_provider.dart';
 import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/providers/milestones_provider.dart';
@@ -40,6 +41,10 @@ Future<void> main() async {
   for (final c in children) {
     await milestones.ensureCatalogFor(c.id);
   }
+
+  // Initialise AdMob once, fire-and-forget. Safe if user never sees an ad
+  // (premium) — the service just does nothing.
+  container.read(adServiceProvider).initialize().catchError((_) {});
 
   runApp(
     UncontrolledProviderScope(
