@@ -21,12 +21,10 @@ class AdIds {
   static const _testRewardedAndroid     = 'ca-app-pub-3940256099942544/5224354917';
   static const _testRewardedIos         = 'ca-app-pub-3940256099942544/1712485313';
 
-  // TODO(parentingpulse): replace with real unit IDs from AdMob before release.
-  // Publisher prefix for every Ideal AI app: ca-app-pub-4401199263287951
-  static const _prodBannerAndroid       = 'ca-app-pub-4401199263287951/XXXXXXXXXX';
-  static const _prodBannerIos           = 'ca-app-pub-4401199263287951/XXXXXXXXXX';
-  static const _prodRewardedAndroid     = 'ca-app-pub-4401199263287951/XXXXXXXXXX';
-  static const _prodRewardedIos         = 'ca-app-pub-4401199263287951/XXXXXXXXXX';
+  static const _prodBannerAndroid       = 'ca-app-pub-2199673102027930/7754392197';
+  static const _prodBannerIos           = 'ca-app-pub-2199673102027930/7754392197';
+  static const _prodRewardedAndroid     = 'ca-app-pub-2199673102027930/3815147187';
+  static const _prodRewardedIos         = 'ca-app-pub-2199673102027930/3815147187';
 
   static bool get _useTest {
     // Until real prod unit IDs are pasted, _prodBanner* still contains XXXXX
