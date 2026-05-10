@@ -8,6 +8,7 @@ enum LogKind {
   activity,
   note,
   winWithParent, // connection moments
+  reflection,    // parent evening reflection
 }
 
 class LogEntry extends Equatable {
@@ -19,6 +20,9 @@ class LogEntry extends Equatable {
   final int? minutes;       // for sleep, screen, activity
   final String? label;      // short tag e.g. "Park", "Tantrum"
   final String? note;       // freeform
+  // Evening reflection fields (nullable — additive, no migration needed)
+  final String? win;        // one-line parenting win
+  final String? challenge;  // one-line challenge noted
 
   const LogEntry({
     required this.id,
@@ -29,6 +33,8 @@ class LogEntry extends Equatable {
     this.minutes,
     this.label,
     this.note,
+    this.win,
+    this.challenge,
   });
 
   Map<String, dynamic> toJson() => {
@@ -40,6 +46,8 @@ class LogEntry extends Equatable {
         'minutes': minutes,
         'label': label,
         'note': note,
+        'win': win,
+        'challenge': challenge,
       };
 
   factory LogEntry.fromJson(Map<String, dynamic> j) => LogEntry(
@@ -54,8 +62,11 @@ class LogEntry extends Equatable {
         minutes: j['minutes'] as int?,
         label: j['label'] as String?,
         note: j['note'] as String?,
+        win: j['win'] as String?,
+        challenge: j['challenge'] as String?,
       );
 
   @override
-  List<Object?> get props => [id, childId, at, kind, rating, minutes, label, note];
+  List<Object?> get props =>
+      [id, childId, at, kind, rating, minutes, label, note, win, challenge];
 }

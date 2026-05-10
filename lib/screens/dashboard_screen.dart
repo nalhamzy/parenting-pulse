@@ -10,9 +10,11 @@ import 'package:parenting_pulse/providers/entries_provider.dart';
 import 'package:parenting_pulse/providers/iap_provider.dart';
 import 'package:parenting_pulse/providers/navigation_provider.dart';
 import 'package:parenting_pulse/providers/storage_provider.dart';
+import 'package:parenting_pulse/providers/reflection_provider.dart';
 import 'package:parenting_pulse/screens/child_manage_sheet.dart';
 import 'package:parenting_pulse/screens/paywall_screen.dart';
 import 'package:parenting_pulse/screens/quick_log_sheet.dart';
+import 'package:parenting_pulse/screens/reflection_screen.dart';
 import 'package:parenting_pulse/widgets/common/child_avatar.dart';
 import 'package:parenting_pulse/widgets/common/soft_card.dart';
 
@@ -46,6 +48,8 @@ class DashboardScreen extends ConsumerWidget {
               _TodaySnapshot(childId: active.id),
               SizedBox(height: context.s(16)),
               _DailyTipCard(),
+              SizedBox(height: context.s(16)),
+              _NightlyReflectionCard(childId: active.id),
               SizedBox(height: context.s(16)),
               _QuickActions(childId: active.id),
               SizedBox(height: context.s(16)),
@@ -447,6 +451,83 @@ class _DailyTipCard extends ConsumerWidget {
   }
 }
 
+class _NightlyReflectionCard extends ConsumerWidget {
+  final String childId;
+  const _NightlyReflectionCard({required this.childId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayReflectionProvider(childId));
+    final streak = ref.watch(reflectionStreakProvider(childId));
+    final done = today != null;
+
+    return SoftCard(
+      color: done
+          ? AppTheme.lilac.withValues(alpha: 0.08)
+          : const Color(0xFFF4F0FA),
+      onTap: () {
+        Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => const ReflectionScreen(),
+        ));
+      },
+      padding: const EdgeInsets.all(18),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppTheme.lilac.withValues(alpha: done ? 0.20 : 0.14),
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              today != null
+                  ? AppTheme.moodEmojis[
+                      ((today.rating ?? 3) - 1).clamp(0, 4)]
+                  : '🌙',
+              style: const TextStyle(fontSize: 22),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  done ? 'Reflection saved' : 'Evening reflection',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  done
+                      ? streak > 0
+                          ? '$streak-day streak — keep it up!'
+                          : 'Saved for today.'
+                      : 'How did today feel? 30 seconds.',
+                  style: const TextStyle(
+                    color: AppTheme.mute,
+                    fontSize: 12,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            done ? Icons.check_circle : Icons.chevron_right,
+            color: done ? AppTheme.lilac : AppTheme.mute,
+            size: 22,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _QuickActions extends ConsumerWidget {
   final String childId;
   const _QuickActions({required this.childId});
@@ -806,5 +887,7 @@ _KindMeta _kindMeta(LogKind k) {
       return const _KindMeta(Icons.edit_note, AppTheme.mute, 'Note');
     case LogKind.winWithParent:
       return const _KindMeta(Icons.favorite_outline, AppTheme.sage, 'Connection win');
+    case LogKind.reflection:
+      return const _KindMeta(Icons.nightlight_round, AppTheme.lilac, 'Evening reflection');
   }
 }

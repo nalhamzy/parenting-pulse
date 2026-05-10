@@ -309,5 +309,7 @@ _KindMeta _kindMeta(LogKind k) {
       return const _KindMeta(Icons.edit_note, AppTheme.mute, 'Note');
     case LogKind.winWithParent:
       return const _KindMeta(Icons.favorite_outline, AppTheme.sage, 'Connection win');
+    case LogKind.reflection:
+      return const _KindMeta(Icons.nightlight_round, AppTheme.lilac, 'Evening reflection');
   }
 }

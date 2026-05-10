@@ -202,6 +202,8 @@ class _QuickLogSheetState extends ConsumerState<QuickLogSheet> {
         return 'Note';
       case LogKind.winWithParent:
         return 'Connection win';
+      case LogKind.reflection:
+        return 'Evening reflection';
     }
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:parenting_pulse/app.dart';
 import 'package:parenting_pulse/core/services/iap_service.dart';
+import 'package:parenting_pulse/core/services/notification_service.dart';
 import 'package:parenting_pulse/core/services/storage_service.dart';
 import 'package:parenting_pulse/providers/ad_provider.dart';
 import 'package:parenting_pulse/providers/children_provider.dart';
@@ -45,6 +46,16 @@ Future<void> main() async {
   // Initialise AdMob once, fire-and-forget. Safe if user never sees an ad
   // (premium) — the service just does nothing.
   container.read(adServiceProvider).initialize().catchError((_) {});
+
+  // Schedule the 9 pm nightly reflection notification. Fire-and-forget.
+  // Permission is requested on first install; the OS may still deny it.
+  final notifications = NotificationService();
+  notifications.initialize().then((_) async {
+    final granted = await notifications.requestPermission();
+    if (granted) {
+      await notifications.scheduleNightlyReflection();
+    }
+  }).catchError((_) {});
 
   runApp(
     UncontrolledProviderScope(
