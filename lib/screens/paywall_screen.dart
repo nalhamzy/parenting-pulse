@@ -132,7 +132,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       id: IapProductIds.premiumMonthly,
       title: 'Pulse+ Monthly',
       description: 'Billed monthly. Cancel anytime.',
-      price: '\$3.99',
+      price: '\$3.99/mo',
       rawPrice: 3.99,
       currencyCode: 'USD',
     ),
@@ -202,12 +202,10 @@ class _PerksList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const perks = [
+      ('🚫', 'Ad-free experience', 'No banners, no interruptions — just you and your parenting journey.'),
       ('👶', 'Unlimited children', 'Track twins, siblings, fosters — as many as your family needs.'),
-      ('📸', 'Milestone photos & videos', 'Attach memories to every first. Looks gorgeous five years later.'),
       ('📄', 'Pediatrician-ready PDFs', 'Export growth, vaccines, and feeding in one clean doctor-visit report.'),
-      ('📈', 'Deeper trends', 'Weekly mood + sleep + routine patterns that catch what eyeballs miss.'),
-      ('🔐', 'Encrypted cloud backup', 'Opt-in, end-to-end. Switch phones without losing a single log.'),
-      ('🤝', 'Family sharing', 'Both parents + grandparents + nannies on the same page, in real time.'),
+      ('📈', 'Advanced mood trends', 'Weekly mood + sleep + routine patterns that catch what eyeballs miss.'),
     ];
     return Column(
       children: [
@@ -398,6 +396,19 @@ class _ProductTile extends StatelessWidget {
                         style: const TextStyle(
                             color: AppTheme.mute, fontSize: 12),
                       ),
+                      if (product.id == IapProductIds.premiumMonthly) ...[
+                        const SizedBox(height: 3),
+                        const Text(
+                          '7-day free trial, then \$3.99/mo. Auto-renews. '
+                          'Cancel anytime in App Store / Play Store settings.',
+                          style: TextStyle(
+                            color: AppTheme.coral,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
