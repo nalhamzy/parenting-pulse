@@ -1,4 +1,4 @@
-package com.nalhamzy.parenting_pulse
+package com.idealai.parentingpulse
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.nalhamzy.parentingPulse"
+    namespace = "com.idealai.parentingpulse"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.nalhamzy.parentingPulse"
+        applicationId = "com.idealai.parentingpulse"
         // Google Mobile Ads SDK 23+ requires minSdk 23.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

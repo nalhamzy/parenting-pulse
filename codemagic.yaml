@@ -18,7 +18,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.nalhamzy.parentingPulse
+        bundle_identifier: com.idealai.parentingpulse
       flutter: stable
       xcode: latest
       cocoapods: default
@@ -27,7 +27,7 @@ workflows:
         - google_play
         - revenuecat_parenting_pulse   # provides REVENUECAT_IOS_API_KEY + REVENUECAT_ANDROID_API_KEY
       vars:
-        PACKAGE_NAME: "com.nalhamzy.parentingPulse"
+        PACKAGE_NAME: "com.idealai.parentingpulse"
     scripts:
       - name: Extract version from pubspec
         script: |
@@ -101,7 +101,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.nalhamzy.parentingPulse
+        bundle_identifier: com.idealai.parentingpulse
       flutter: stable
       xcode: latest
       cocoapods: default
@@ -161,7 +161,7 @@ workflows:
         - google_play
         - revenuecat_parenting_pulse
       vars:
-        PACKAGE_NAME: "com.nalhamzy.parentingPulse"
+        PACKAGE_NAME: "com.idealai.parentingpulse"
     scripts:
       - name: Extract version from pubspec
         script: |

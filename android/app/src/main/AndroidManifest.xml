@@ -6,7 +6,7 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
-            android:name="com.nalhamzy.parenting_pulse.MainActivity"
+            android:name="com.idealai.parentingpulse.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
