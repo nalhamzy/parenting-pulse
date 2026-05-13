@@ -1,7 +1,7 @@
 name: parenting_pulse
 description: "Parenting Pulse — A warm, science-backed companion for quality parenting."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.11.0

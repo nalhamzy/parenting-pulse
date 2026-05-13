@@ -25,6 +25,7 @@ workflows:
       java: 17
       groups:
         - google_play
+        - revenuecat_parenting_pulse   # provides REVENUECAT_IOS_API_KEY + REVENUECAT_ANDROID_API_KEY
       vars:
         PACKAGE_NAME: "com.nalhamzy.parentingPulse"
     scripts:
@@ -45,7 +46,8 @@ workflows:
         script: |
           flutter build appbundle --release \
             --build-name=$VERSION_NAME \
-            --build-number=$BUILD_NUMBER
+            --build-number=$BUILD_NUMBER \
+            --dart-define=REVENUECAT_ANDROID_API_KEY=$REVENUECAT_ANDROID_API_KEY
 
       - name: Install CocoaPods dependencies
         script: |
@@ -61,6 +63,7 @@ workflows:
           flutter build ipa --release \
             --build-name=$VERSION_NAME \
             --build-number=$BUILD_NUMBER \
+            --dart-define=REVENUECAT_IOS_API_KEY=$REVENUECAT_IOS_API_KEY \
             --export-options-plist=/Users/builder/export_options.plist
 
     artifacts:
@@ -102,6 +105,8 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
+      groups:
+        - revenuecat_parenting_pulse
     scripts:
       - name: Extract version from pubspec
         script: |
@@ -126,6 +131,7 @@ workflows:
           flutter build ipa --release \
             --build-name=$VERSION_NAME \
             --build-number=$BUILD_NUMBER \
+            --dart-define=REVENUECAT_IOS_API_KEY=$REVENUECAT_IOS_API_KEY \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
@@ -153,6 +159,7 @@ workflows:
       java: 17
       groups:
         - google_play
+        - revenuecat_parenting_pulse
       vars:
         PACKAGE_NAME: "com.nalhamzy.parentingPulse"
     scripts:
@@ -171,7 +178,8 @@ workflows:
         script: |
           flutter build appbundle --release \
             --build-name=$VERSION_NAME \
-            --build-number=$BUILD_NUMBER
+            --build-number=$BUILD_NUMBER \
+            --dart-define=REVENUECAT_ANDROID_API_KEY=$REVENUECAT_ANDROID_API_KEY
     artifacts:
       - build/app/outputs/bundle/release/*.aab
       - build/app/outputs/mapping/release/mapping.txt
